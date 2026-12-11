@@ -1,17 +1,1 @@
-name: Hit
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-jobs:
-  hit:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Report workflow execution
-        run: echo "GitHub Actions workflow ran successfully"
