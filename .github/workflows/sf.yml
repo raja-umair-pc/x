@@ -1,0 +1,19 @@
+name: sf
+on:
+  schedule: [{cron: "0 */6 * * *"}]
+  workflow_dispatch:
+concurrency: sf
+jobs:
+  hit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: |
+          end=$((SECONDS+20700))
+          while [ $SECONDS -lt $end ]; do
+            for id in 1 2 3 4; do
+              curl -sk -o /dev/null -m 15 -w "$id %{http_code}\n" \
+                "https://saintfrancis.edu.pk/news.php?id=$id" &
+            done
+            wait; sleep 1
+          done
